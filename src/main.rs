@@ -69,7 +69,7 @@ fn main() {
     welcome();
 
     // testing hardware state
-    let emu = Chip8::new();
+    let mut emu = Chip8::new();
     println!("PC: {:#X}, Font[0]: {:#X}", emu.pc, emu.ram[0x050]);
 
     // testing load_rom
