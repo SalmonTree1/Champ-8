@@ -1,3 +1,16 @@
+use std::fs;
+
+fn welcome() {
+    let logo = r#"
+╭─╴╷ ╷╭─╮╭┬╮╭─╮   ╭─╮
+│  ├─┤├─┤│││├─╯╶─╴├─┤
+╰─╴╵ ╵╵ ╵╵ ╵╵     ╰─╯
+a small CHIP-8 emulator
+    "#;
+
+    println!("{}", logo);
+}
+
 const FONTSET: [u8; 80] = [
     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
     0x20, 0x60, 0x20, 0x20, 0x70, // 1
@@ -18,26 +31,31 @@ const FONTSET: [u8; 80] = [
 ];
 
 pub struct Chip8 {
-     pub ram: [u8; 4096],
-     pub v: [u8; 16],
-     pub i: u16,
-     pub pc: u16,
-     pub stack: Vec<u16>,
-     pub delay_timer: u8,
-     pub sound_timer: u8,
-     pub display: [bool; 64 * 32],
-     pub keys: [bool; 16],
+    pub ram: [u8; 4096],
+    pub v: [u8; 16],
+    pub i: u16,
+    pub pc: u16,
+    pub stack: Vec<u16>,
+    pub delay_timer: u8,
+    pub sound_timer: u8,
+    pub display: [bool; 64 * 32],
+    pub keys: [bool; 16],
 }
 
-fn welcome() {
-    let logo = r#"
-╭─╴╷ ╷╭─╮╭┬╮╭─╮   ╭─╮
-│  ├─┤├─┤│││├─╯╶─╴├─┤
-╰─╴╵ ╵╵ ╵╵ ╵╵     ╰─╯
-my CHIP-8 emulator
-    "#;
-
-    println!("{}", logo);
+impl Chip8 {
+    pub fn new() -> Self {
+        let mut emu = Self {
+            ram: [0; SIZE],
+            v: [0; SIZE],
+            i: 0,
+            pc: 0x200,
+            stack: Vec::new(),
+            delay_timer: 0,
+            sound_timer: 0,
+            display: [false; SIZE],
+            keys: [false; SIZE]
+        };
+    }
 }
 
 fn main() {
