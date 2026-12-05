@@ -1,5 +1,3 @@
- use std::fs;
-
 const FONTSET: [u8; 80] = [
     0xF0, 0x90, 0x90, 0x90, 0xF0, // 0
     0x20, 0x60, 0x20, 0x20, 0x70, // 1
@@ -19,12 +17,24 @@ const FONTSET: [u8; 80] = [
     0xF0, 0x80, 0xF0, 0x80, 0x80  // F
 ];
 
+pub struct Chip8 {
+     pub ram: [u8; 4096],
+     pub v: [u8; 16],
+     pub i: u16,
+     pub pc: u16,
+     pub stack: Vec<u16>,
+     pub delay_timer: u8,
+     pub sound_timer: u8,
+     pub display: [bool; 64 * 32],
+     pub keys: [bool; 16],
+}
+
 fn welcome() {
     let logo = r#"
 ╭─╴╷ ╷╭─╮╭┬╮╭─╮   ╭─╮
 │  ├─┤├─┤│││├─╯╶─╴├─┤
 ╰─╴╵ ╵╵ ╵╵ ╵╵     ╰─╯
-my first CHIP-8 emulator
+my CHIP-8 emulator
     "#;
 
     println!("{}", logo);
