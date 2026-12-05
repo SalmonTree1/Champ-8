@@ -45,19 +45,36 @@ pub struct Chip8 {
 impl Chip8 {
     pub fn new() -> Self {
         let mut emu = Self {
-            ram: [0; SIZE],
-            v: [0; SIZE],
+            ram: [0; 4096],
+            v: [0; 16],
             i: 0,
             pc: 0x200,
             stack: Vec::new(),
             delay_timer: 0,
             sound_timer: 0,
-            display: [false; SIZE],
-            keys: [false; SIZE]
+            display: [false; 64 * 32],
+            keys: [false; 16]
         };
+
+        emu.ram[0x050..0x0A0].copy_from_slice(&FONTSET);
+        emu
+    }
+
+    pub fn load_rom(&mut self, data: &[u8]) {
+        self.ram[0x200..0x200 + data.len()].copy_from_slice(&data);
     }
 }
 
 fn main() {
     welcome();
+
+    // testing hardware state
+    let emu = Chip8::new();
+    println!("PC: {:#X}, Font[0]: {:#X}", emu.pc, emu.ram[0x050]);
+
+    // testing load_rom
+    let dummy_rom = [0x00, 0xE0, 0x12, 0x00];
+    emu.load_rom(&dummy_rom);
+
+    println!("RAM[0x200]: {:#04X}, RAM[0x201]: {:#04X}", emu.ram[0x200], emu.ram[0x201]);
 }
