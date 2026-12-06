@@ -63,6 +63,17 @@ impl Chip8 {
     pub fn load_rom(&mut self, data: &[u8]) {
         self.ram[0x200..0x200 + data.len()].copy_from_slice(&data);
     }
+
+    pub fn tick_timers(&mut self) {
+        if self.delay_timer > 0 {
+            self.delay_timer -= 1;
+        }
+        if self.sound_timer > 0 {
+            self.sound_timer -= 1;
+        }
+    }
+
+    pub fn step(&mut self) {}
 }
 
 fn main() {
