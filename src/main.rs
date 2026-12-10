@@ -73,7 +73,29 @@ impl Chip8 {
         }
     }
 
-    pub fn step(&mut self) {}
+    pub fn step(&mut self) {
+        let addr = self.pc as usize;
+        let hi = self.ram[addr] as u16;
+        let lo = self.ram[addr + 1] as u16;
+        let opcode: u16 = (hi << 8) | lo;
+        self.pc = self.pc.wrapping_add(2);
+
+        let d1 = (opcode & 0xF000) >> 12;
+        let x = ((opcode & 0x0F00) >> 8) as usize;
+        let y = ((opcode & 0x00F0) >> 4) as usize;
+        let n = (opcode & 0x000F) as u8;
+        let nn = (opcode & 0x00FF) as u8;
+        let nnn = opcode & 0x0FFF;
+
+        match (d1, x, y, n) {
+            (0x6, vx_idx, _, _) => {
+                self.v[vx_idx] = nn;
+            }
+            _ => {
+                panic!("Unimplemented opcode: {:#06X}", opcode);
+            }
+        }
+    }
 }
 
 fn main() {
